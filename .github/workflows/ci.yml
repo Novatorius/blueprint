@@ -1,7 +1,27 @@
+# Self-contained CI. This repo is public and cannot call the shared reusable
+# workflow in Novatorius/.github while that repo is private (GitHub only allows
+# private callers for private reusable workflows). If Novatorius/.github goes
+# public, this can be replaced with the standard caller:
+#   uses: Novatorius/.github/.github/workflows/php-tests.yml@main
+# The steps below mirror that workflow's defaults.
 name: CI
 on:
   pull_request:
 jobs:
   tests:
-    uses: Novatorius/.github/.github/workflows/php-tests.yml@main
-    with: {}
+    name: PHP Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: Run tests
+        run: vendor/bin/phpunit
