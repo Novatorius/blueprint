@@ -1,0 +1,19 @@
+initiative: novatorius
+ci:
+  setup: composer install
+  test: composer test
+knowledgeDependencies:
+  - initiative: phpnomad
+    description: "Engineering standards and doctrine"
+    critical:
+      - initiatives-nomadic-development-start-here
+      - initiatives-nomadic-development-anti-patterns-anti-patterns
+      - initiatives-nomadic-development-coding-standards-the-stack-elevator
+      - global-definition-of-done
+      - global-failure-and-logging-doctrine
+      - global-unit-testing-standards-modifying-existing-tests
+      - global-taxonomy-and-sdk-doctrine
+      - global-integration-testing-standards-introduction
+      - global-e2e-testing-standards-introduction
+      - global-pattern-decidability-doctrine
+      - global-silent-failure-rules
