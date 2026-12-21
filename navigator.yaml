@@ -17,3 +17,6 @@ knowledgeDependencies:
       - global-e2e-testing-standards-introduction
       - global-pattern-decidability-doctrine
       - global-silent-failure-rules
+      - global-test-proof-standard
+      - global-test-pipeline
+      - global-test-suite-integrity
