@@ -7,8 +7,10 @@
 name: CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 jobs:
   tests:
+    if: github.event.pull_request.draft == false
     name: PHP Tests
     runs-on: worker
     steps:
